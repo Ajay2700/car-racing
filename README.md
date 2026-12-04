@@ -1,9 +1,14 @@
 # Car Racing
 
-Open the GitHub Pages website to drive the Los Angeles-inspired city, select a car in the showroom, or race the Riviera Circuit.
+Choose one of four cars, race three laps on the Riviera Circuit, or drive through a Los Angeles-inspired city with checkpoint races and taxi jobs.
 
-[Download the full game and multiplayer room server](Car-Racing.zip). Extract the archive and open its README for local and LAN play.
+- [Play in your browser](https://ajay2700.github.io/car-racing/)
+- [Drive Los Angeles](https://ajay2700.github.io/car-racing/city.html)
+- [Windows x64 download](https://ajay2700.github.io/car-racing/Car-Racing-Windows-x64.exe) — run the EXE to launch the offline game in your default browser.
+- [Mac download](https://ajay2700.github.io/car-racing/Car-Racing-Mac.zip) — unzip and open Car Racing on an Apple Silicon or Intel Mac running macOS 14 or later.
 
-The site uses the repository root as its Pages source. Game files use relative links, so the same site works at the root of a domain or in a project subdirectory.
+The desktop versions include the game assets. The Windows build is unsigned and the Mac build is ad-hoc signed and unnotarized.
+
+[Download the source and multiplayer room server](https://ajay2700.github.io/car-racing/Car-Racing.zip) for local and LAN multiplayer or to rebuild the game.
 
 [Vehicle and environment credits](CREDITS.txt) · [Three.js license](THREE-LICENSE.txt)

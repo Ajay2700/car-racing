@@ -10,3 +10,8 @@
 @media(max-height:440px){.showroom main{max-height:69dvh;width:40%;padding:6px 12px;background:#1b222bd9}.showroom h1{font-size:24px}.showroom main .hint,.showroom main .orbit-hint{display:none}}
 
 #city-link{display:inline-block;text-decoration:none;background:#ff7744;color:#171a1c;border-radius:5px;padding:12px 15px;font-weight:750;margin:2px 0}#start{background:#28343c;color:white;padding:12px}.showroom .orbit-hint{display:block;margin:8px 0}
+
+.downloads{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0 2px}
+.downloads strong{font-size:12px;width:100%;font-weight:650}
+.downloads a{color:white;background:#203039df;border:1px solid #ffffff70;border-radius:5px;padding:5px 10px;font-size:13px;font-weight:650;text-decoration:none}
+.downloads a:hover,.downloads a:focus-visible{background:#3d505b}.downloads span{color:#ffb48f}
