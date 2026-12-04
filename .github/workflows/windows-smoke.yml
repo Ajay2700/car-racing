@@ -1,0 +1,74 @@
+name: Windows game smoke test
+
+on:
+  push:
+    paths:
+      - Car-Racing-Windows-x64.exe
+      - .github/workflows/windows-smoke.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  launch-and-play:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Launch twice, verify installed files, and open both game modes
+        shell: python {0}
+        run: |
+          import hashlib
+          import os
+          import re
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          exe = Path("Car-Racing-Windows-x64.exe").resolve()
+          root = Path(os.environ["LOCALAPPDATA"]) / "Car Racing"
+          expected = {p.name for p in Path.cwd().iterdir() if p.suffix in {".html", ".css", ".js", ".txt"}}
+          assert {"index.html", "city.html", "m4-mesh.js", "city-world.js"} <= expected
+
+          for launch in (1, 2):
+              # A launcher error displays a dialog. Bound the wait and terminate it on timeout.
+              subprocess.run([exe], check=True, timeout=45)
+              installs = list(root.iterdir())
+              assert len(installs) == 1 and installs[0].is_dir(), installs
+              game = installs[0]
+              actual = {p.name for p in game.iterdir() if p.is_file()}
+              assert actual == expected, (actual - expected, expected - actual)
+              fingerprint = hashlib.sha256()
+              for name in sorted(expected):
+                  payload = (game / name).read_bytes()
+                  assert payload, name
+                  digest = hashlib.sha256(payload).digest()
+                  fingerprint.update(name.encode() + b"\0" + digest)
+                  # The Pages entry points and race stylesheet include extra download links.
+                  if name not in {"index.html", "city.html", "race.css"}:
+                      # Read the Git blob to avoid Windows checkout line-ending conversions.
+                      published = subprocess.check_output(["git", "show", "HEAD:" + name])
+                      assert hashlib.sha256(published).digest() == digest, name
+              assert fingerprint.hexdigest()[:20] == game.name, game
+              print(f"Launch {launch} verified {len(actual)} offline assets in {game}", flush=True)
+
+          edge = Path(os.environ["ProgramFiles(x86)"]) / "Microsoft/Edge/Application/msedge.exe"
+          assert edge.is_file(), edge
+          for page, marker in [
+              ("index.html", rb'<body\b[^>]*class="showroom"'),
+              ("city.html", rb'<div\b[^>]*id="boot"[^>]*\bhidden\b'),
+          ]:
+              profile = tempfile.mkdtemp(dir=os.environ["RUNNER_TEMP"])
+              result = subprocess.run([
+                  edge, "--headless", "--no-first-run", "--no-default-browser-check",
+                  "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+                  "--window-size=640,480", "--dump-dom", "--user-data-dir=" + profile,
+                  (game / page).as_uri(),
+              ], capture_output=True, check=True, timeout=90)
+              if not re.search(marker, result.stdout):
+                  raise RuntimeError(f"{page} did not finish WebGL initialization: " +
+                                     result.stderr[-2000:].decode(errors="replace"))
+              print(f"Edge initialized the offline {page} game", flush=True)
