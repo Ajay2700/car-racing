@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#172127"><title>Car Racing · Los Angeles Drive</title><link rel="stylesheet" href="city.css"></head>
+<body>
+<canvas id="road" aria-label="Los Angeles-inspired open-world city"></canvas>
+<header><div class="title"><i></i><div><strong>LOS ANGELES</strong><small id="district">Pacific waterfront</small></div></div>
+<nav aria-label="Driving options"><button id="camera">Chase</button><button id="audio">Sound off</button><button id="menu">Drive menu</button></nav></header>
+<section id="event" hidden><strong id="event-name"></strong><span id="event-progress"></span></section>
+<div id="signal" role="status"></div>
+<button id="map-toggle" aria-label="Open city map"><canvas id="mini" width="160" height="160"></canvas><span>Map <kbd>M</kbd></span></button>
+<div id="telemetry"><strong id="speed">0</strong><span>KM/H</span><b id="gear">N</b></div>
+<div id="touch"><div><button data-key="ArrowLeft" aria-label="Left">◀</button><button data-key="ArrowRight" aria-label="Right">▶</button></div><div><button data-key="Space">Slide</button><button data-key="ArrowDown">Brake</button><button data-key="ArrowUp">Gas</button></div></div>
+<dialog id="panel"><section class="sheet">
+<button class="close" aria-label="Close drive menu">×</button><h1>Drive Los Angeles</h1>
+<label>Your car<select id="car"><option value="0">BMW M4 Competition</option><option value="1">Tata Altroz–inspired hatchback</option><option value="2">Mahindra Thar–inspired 4×4</option><option value="3">Ferrari 458 Italia</option></select></label>
+<h2>Street races</h2><label>Route<select id="route"></select></label>
+<div class="actions"><button id="enter" class="hot">Start race</button><button id="abandon" hidden>Leave race</button><button id="drive">Free drive</button></div>
+<h2>Taxi dispatch</h2><p id="taxi-ledger"></p><button id="fare">Accept fare</button>
+<h2>Multiplayer</h2><div hidden><form id="join"><label>Driver name<input id="driver" maxlength="18" value="Driver" required></label><label>Room code<input id="room" maxlength="16" placeholder="e.g. COAST" required></label><button id="join-btn" type="submit">Join room</button></form>
+<div class="actions" id="connected" hidden><button id="invite">Copy invite</button><button id="disconnect">Leave room</button></div>
+<p id="network" role="status">Join the same room to cruise and race with friends.</p><div id="invite-address" hidden></div></div>
+<p>Host a room to cruise or race with friends. Extract the game package, then run <code>node city-server.cjs</code> from its folder.</p><div class="actions"><a href="Car-Racing.zip" download>Download game &amp; room server</a></div>
+<h2>Driving</h2><p>WASD or arrows to drive. Hold brake from a stop to reverse. Space for handbrake, C for camera, M for map. Drag the road view to look around.</p>
+<div class="actions"><button id="recover">Recover car</button><button id="light">Light · Day</button><a href="index.html">Riviera garage ↗</a></div>
+</section></dialog>
+<dialog id="atlas"><section class="sheet"><button class="close" aria-label="Close map">×</button><h1>City map</h1><canvas id="bigmap" width="500" height="500" aria-label="Tap a street to place a waypoint"></canvas><p>Tap a street to set a waypoint.</p><div class="actions"><button id="clear-waypoint">Clear waypoint</button><button id="map-done" class="hot">Return to drive</button></div></section></dialog>
+<div id="boot" role="status">Loading Los Angeles…</div>
+<script src="three.min.js"></script><script src="m4-mesh.js"></script><script src="m4-textures.js"></script><script src="bmw-model.js"></script><script src="sport-mesh.js"></script><script src="sport.js"></script><script src="utility-model.js"></script><script src="hatch-model.js"></script><script src="track-light.js"></script><script src="showroom.js"></script><script src="vehicles.js"></script><script src="city-routes.js"></script><script src="city-world.js"></script><script src="city-drive.js"></script><script src="city-network.js"></script><script src="city-activities.js"></script><script src="traffic-mesh.js"></script><script src="traffic-models.js"></script><script src="city.js"></script>
+</body></html>

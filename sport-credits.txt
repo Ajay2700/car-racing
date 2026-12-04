@@ -1,0 +1,13 @@
+Ferrari 458 Italia by vicent091036
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Original model
+https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6
+Distributed in the Three.js car materials example
+https://threejs.org/examples/webgl_materials_car.html
+Upstream asset license record
+https://github.com/mrdoob/three.js/issues/23089
+
+For Riviera Circuit the mesh was simplified, quantized, rotated and packaged
+for offline use. The game supplies its own materials and wheel animation.
