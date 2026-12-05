@@ -20,9 +20,18 @@
 <p id="network" role="status">Join the same room to cruise and race with friends.</p><div id="invite-address" hidden></div></div>
 <p>Host a room to cruise or race with friends. Extract the game package, then run <code>node city-server.cjs</code> from its folder.</p><div class="actions"><a href="Car-Racing.zip" download>Download game &amp; room server</a></div>
 <h2>Driving</h2><p>WASD or arrows to drive. Hold brake from a stop to reverse. Space for handbrake, C for camera, M for map. Drag the road view to look around.</p>
-<div class="actions"><button id="recover">Recover car</button><button id="light">Light · Day</button><a href="index.html">Riviera garage ↗</a></div>
+<div class="actions"><button id="recover">Recover car</button><button id="light">Light · Day</button><a id="garage-link" href="play.html">Riviera garage ↗</a><a href="index.html">Game website</a></div>
 </section></dialog>
 <dialog id="atlas"><section class="sheet"><button class="close" aria-label="Close map">×</button><h1>City map</h1><canvas id="bigmap" width="500" height="500" aria-label="Tap a street to place a waypoint"></canvas><p>Tap a street to set a waypoint.</p><div class="actions"><button id="clear-waypoint">Clear waypoint</button><button id="map-done" class="hot">Return to drive</button></div></section></dialog>
 <div id="boot" role="status">Loading Los Angeles…</div>
 <script src="three.min.js"></script><script src="m4-mesh.js"></script><script src="m4-textures.js"></script><script src="bmw-model.js"></script><script src="sport-mesh.js"></script><script src="sport.js"></script><script src="utility-model.js"></script><script src="hatch-model.js"></script><script src="track-light.js"></script><script src="showroom.js"></script><script src="vehicles.js"></script><script src="city-routes.js"></script><script src="city-world.js"></script><script src="city-drive.js"></script><script src="city-network.js"></script><script src="city-activities.js"></script><script src="traffic-mesh.js"></script><script src="traffic-models.js"></script><script src="city.js"></script>
-</body></html>
+<script>
+(() => {
+  const car = document.getElementById('car');
+  function updateGarageLink() {
+    document.getElementById('garage-link').href = 'play.html?car=' + car.value;
+  }
+  car.addEventListener('change', updateGarageLink);
+  updateGarageLink();
+})();
+</script></body></html>

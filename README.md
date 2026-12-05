@@ -2,7 +2,8 @@
 
 Choose one of four cars, race three laps on the Riviera Circuit, or drive through a Los Angeles-inspired city with checkpoint races and taxi jobs.
 
-- [Play in your browser](https://ajay2700.github.io/car-racing/)
+- [Visit the game website](https://ajay2700.github.io/car-racing/)
+- [Play the Riviera Circuit](https://ajay2700.github.io/car-racing/play.html)
 - [Drive Los Angeles](https://ajay2700.github.io/car-racing/city.html)
 - [Windows x64 download](https://ajay2700.github.io/car-racing/Car-Racing-Windows-x64.exe) — run the EXE to launch the offline game in your default browser.
 - [Mac download](https://ajay2700.github.io/car-racing/Car-Racing-Mac.zip) — unzip and open Car Racing on an Apple Silicon or Intel Mac running macOS 14 or later.
