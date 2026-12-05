@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - Car-Racing-Windows-x64.exe
+      - Car-Racing-Mac.zip
       - .github/workflows/windows-smoke.yml
   workflow_dispatch:
 
@@ -27,10 +28,19 @@ jobs:
           import subprocess
           import tempfile
           from pathlib import Path
+          from zipfile import ZipFile
 
           exe = Path("Car-Racing-Windows-x64.exe").resolve()
           root = Path(os.environ["LOCALAPPDATA"]) / "Car Racing"
-          expected = {p.name for p in Path.cwd().iterdir() if p.suffix in {".html", ".css", ".js", ".txt"}}
+          # Both desktop builds ship the same offline site, including its entry points.
+          prefix = "Car Racing.app/Contents/Resources/Game/"
+          with ZipFile("Car-Racing-Mac.zip") as archive:
+              hashes = {
+                  item.filename[len(prefix):]: hashlib.sha256(archive.read(item)).digest()
+                  for item in archive.infolist()
+                  if item.filename.startswith(prefix) and not item.is_dir()
+              }
+          expected = set(hashes)
           assert {"index.html", "city.html", "m4-mesh.js", "city-world.js"} <= expected
 
           for launch in (1, 2):
@@ -46,8 +56,9 @@ jobs:
                   payload = (game / name).read_bytes()
                   assert payload, name
                   digest = hashlib.sha256(payload).digest()
+                  assert digest == hashes[name], f"Windows and Mac assets differ: {name}"
                   fingerprint.update(name.encode() + b"\0" + digest)
-                  # The Pages entry points and race stylesheet include extra download links.
+                  # Check the shared engine against the browser build too.
                   if name not in {"index.html", "city.html", "race.css"}:
                       # Read the Git blob to avoid Windows checkout line-ending conversions.
                       published = subprocess.check_output(["git", "show", "HEAD:" + name])
